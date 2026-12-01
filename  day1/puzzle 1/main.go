@@ -39,7 +39,11 @@ func main() {
 
 func convertByteArrayToIntArray(arr []byte) []int {
 	input := []int{}
-	for b := 0; b < len(arr); b += 4 { // a 3 digit int is stored byte, byte, byte, so these 3 bytes into string give me the three digit as string
+	
+	// optimise the byte to int conversion by taking each byte and subtracting a fixed offset
+	// to convert from ASCII to actual value, then multiplying the first digit by 100 as it's
+	// the most significant, middle by 10 and last as is.
+	for b := 0; b < len(arr); b += 4 {
 		msd := int((arr[b] - 48)) * 100
 		midSd := int((arr[b+1] - 48)) * 10
 		lsd := int((arr[b+2] - 48))
