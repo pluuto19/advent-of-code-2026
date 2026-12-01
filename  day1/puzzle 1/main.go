@@ -35,7 +35,7 @@ func main() {
 		return cmp.Compare(b[1], a[1])
 	})
 
-	fmt.Print(arr[0][0] * arr[1][0] * arr[2][0])
+	fmt.Println(arr[0][0] * arr[1][0] * arr[2][0])
 }
 
 func convertByteArrayToIntArray(arr []byte) []int {
