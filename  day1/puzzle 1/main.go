@@ -6,7 +6,6 @@ import (
 	"log"
 	"os"
 	"slices"
-	"strconv"
 )
 
 func main() {
@@ -41,13 +40,11 @@ func main() {
 func convertByteArrayToIntArray(arr []byte) []int {
 	input := []int{}
 	for b := 0; b < len(arr); b += 4 { // a 3 digit int is stored byte, byte, byte, so these 3 bytes into string give me the three digit as string
-		asByte := []byte{arr[b], arr[b+1], arr[b+2]}
-		x, err := strconv.Atoi(string(asByte))
-		if err != nil {
-			log.Fatalf("could not convert byte to int: %v", err)
-		}
+		msd := int((arr[b] - 48)) * 100
+		midSd := int((arr[b+1] - 48)) * 10
+		lsd := int((arr[b+2] - 48))
 
-		input = append(input, x)
+		input = append(input, msd+midSd+lsd)
 	}
 
 	return input
