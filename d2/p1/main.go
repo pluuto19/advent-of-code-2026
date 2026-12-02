@@ -24,6 +24,7 @@ func main() {
 	currWP := "r" // you always start from "r" and the characters of input tell you where to go "next"
 	for _, s := range input {
 		toStr := string(s)
+		// handle negative index heree
 		tDist += dist[convertWaypointsToIndices(currWP)][convertWaypointsToIndices(toStr)]
 		currWP = toStr // update the current waypoint once you have traversed it
 	}
@@ -47,6 +48,7 @@ func convertWaypointsToIndices(s string) int {
 	case s == "v":
 		return 5
 	default:
+		log.Fatalf("unexpected input character received: the input characters can only be: r, o, y, g, b, v")
 		return -1
 	}
 }
