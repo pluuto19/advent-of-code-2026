@@ -43,10 +43,9 @@ func main() {
 		}
 	})
 
-	// reassign the same array
+	// reassign to the same array
 	input = string(charArr)
 
-	// now solve the same way as puzzle 1
 	fmt.Println(findDistTravelled(input, dist))
 }
 

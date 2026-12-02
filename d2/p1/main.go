@@ -21,12 +21,22 @@ func main() {
 		{1, 2, 3, 4, 5, 6}}
 
 	tDist := 0
-	currWP := "r" // you always start from "r" and the characters of input tell you where to go "next"
+	currWP := "r"
 	for _, s := range input {
 		toStr := string(s)
-		// handle negative index heree
-		tDist += dist[convertWaypointsToIndices(currWP)][convertWaypointsToIndices(toStr)]
-		currWP = toStr // update the current waypoint once you have traversed it
+		
+		i := convertWaypointsToIndices(currWP)
+		if i < 0 {
+			log.Fatalf("invalid index returned")
+		}
+
+		j := convertWaypointsToIndices(toStr)
+		if j < 0 {
+			log.Fatalf("invalid index returned")
+		}
+		
+		tDist += dist[i][j]
+		currWP = toStr
 	}
 
 	log.Println(tDist)
